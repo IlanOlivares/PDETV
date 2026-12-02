@@ -336,11 +336,16 @@ function show(i) {
   stage.append(el);
   if (slide.fit) fit($(slide.fit, el));
 
-  stage.querySelectorAll('.slide.is-active').forEach((old) => {
-    old.classList.replace('is-active', 'is-leaving');
+  // Clear every other slide, not just the visible one. Background tabs pause animation
+  // frames, so slides can pile up unactivated; this keeps exactly one on stage.
+  stage.querySelectorAll('.slide').forEach((old) => {
+    if (old === el) return;
+    old.classList.remove('is-active');
+    old.classList.add('is-leaving');
     setTimeout(() => old.remove(), 900);
   });
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-active')));
+  void el.offsetWidth; // commit the starting style so the entrance still animates
+  el.classList.add('is-active');
 
   renderSections(slide.id, slide.seconds, !state.paused && state.slides.length > 1);
 
@@ -462,7 +467,11 @@ async function start() {
   void clock;
   setInterval(poll, state.data.display.pollMinutes * 60_000);
   keepAwake();
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && keepAwake());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    keepAwake();
+    show(state.index); // redraw cleanly after the tab or screen was hidden
+  });
   document.addEventListener('keydown', keys);
   addEventListener('hashchange', () => {
     state.pinned = location.hash.slice(1) || null;
