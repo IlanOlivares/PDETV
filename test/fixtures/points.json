@@ -1,0 +1,11 @@
+{
+ "properties": {
+  "gridId": "EPZ",
+  "gridX": 108,
+  "gridY": 52,
+  "forecast": "https://api.weather.gov/gridpoints/EPZ/108,52/forecast",
+  "forecastHourly": "https://api.weather.gov/gridpoints/EPZ/108,52/forecast/hourly",
+  "observationStations": "https://api.weather.gov/gridpoints/EPZ/108,52/stations",
+  "timeZone": "America/Denver"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "https://api.weather.gov/points/31.699,-106.261": "points.json",
+ "https://api.weather.gov/gridpoints/EPZ/108,52/forecast": "forecast.json",
+ "https://api.weather.gov/gridpoints/EPZ/108,52/forecast/hourly": "hourly.json",
+ "https://api.weather.gov/gridpoints/EPZ/108,52/stations": "stations.json",
+ "https://api.weather.gov/stations/KELP/observations/latest": "observation.json",
+ "https://api.weather.gov/alerts/active?point=31.699,-106.261": "alerts.json",
+ "https://www.ktsm.com/feed/": "ktsm.xml",
+ "https://kvia.com/feed/": "kvia.xml",
+ "https://pdemud1.gov/notices": "notices.html"
+}

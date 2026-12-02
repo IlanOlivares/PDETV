@@ -1,0 +1,118 @@
+{
+ "properties": {
+  "periods": [
+   {
+    "number": 1,
+    "startTime": "2026-11-13T14:00:00-07:00",
+    "endTime": "2026-11-13T15:00:00-07:00",
+    "isDaytime": true,
+    "temperature": 71,
+    "probabilityOfPrecipitation": {
+     "value": 50
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/day/tsra_sct,50?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 2,
+    "startTime": "2026-11-13T15:00:00-07:00",
+    "endTime": "2026-11-13T16:00:00-07:00",
+    "isDaytime": true,
+    "temperature": 69,
+    "probabilityOfPrecipitation": {
+     "value": 48
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/day/tsra_sct,50?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 3,
+    "startTime": "2026-11-13T16:00:00-07:00",
+    "endTime": "2026-11-13T17:00:00-07:00",
+    "isDaytime": true,
+    "temperature": 68,
+    "probabilityOfPrecipitation": {
+     "value": 47
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/day/tsra,50?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 4,
+    "startTime": "2026-11-13T17:00:00-07:00",
+    "endTime": "2026-11-13T18:00:00-07:00",
+    "isDaytime": true,
+    "temperature": 64,
+    "probabilityOfPrecipitation": {
+     "value": 46
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/day/tsra,50?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 5,
+    "startTime": "2026-11-13T18:00:00-07:00",
+    "endTime": "2026-11-13T19:00:00-07:00",
+    "isDaytime": false,
+    "temperature": 62,
+    "probabilityOfPrecipitation": {
+     "value": 44
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/night/tsra,40?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 6,
+    "startTime": "2026-11-13T19:00:00-07:00",
+    "endTime": "2026-11-13T20:00:00-07:00",
+    "isDaytime": false,
+    "temperature": 61,
+    "probabilityOfPrecipitation": {
+     "value": 41
+    },
+    "shortForecast": "Chance Showers And Thunderstorms",
+    "icon": "https://api.weather.gov/icons/land/night/tsra,40?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 7,
+    "startTime": "2026-11-13T20:00:00-07:00",
+    "endTime": "2026-11-13T21:00:00-07:00",
+    "isDaytime": false,
+    "temperature": 59,
+    "probabilityOfPrecipitation": {
+     "value": 39
+    },
+    "shortForecast": "Chance Rain Showers",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,40?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   },
+   {
+    "number": 8,
+    "startTime": "2026-11-13T21:00:00-07:00",
+    "endTime": "2026-11-13T22:00:00-07:00",
+    "isDaytime": false,
+    "temperature": 58,
+    "probabilityOfPrecipitation": {
+     "value": 34
+    },
+    "shortForecast": "Chance Rain Showers",
+    "icon": "https://api.weather.gov/icons/land/night/rain_showers,30?size=small",
+    "windSpeed": "10 mph",
+    "windDirection": "SW"
+   }
+  ]
+ }
+}

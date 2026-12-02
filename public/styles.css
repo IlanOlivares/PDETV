@@ -1,0 +1,238 @@
+/* Paseo del Este MUD — lobby display
+   Sized in rem against a 1920 × 1080 canvas (1rem = 16px there) and scaled to fit
+   any 16:9 screen, from a 720p TV to 4K. */
+
+@font-face { font-family: 'Public Sans'; font-weight: 400; font-display: block; src: url('fonts/public-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 600; font-display: block; src: url('fonts/public-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 700; font-display: block; src: url('fonts/public-sans-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --paper: #f5f6f8;
+  --ink: #00205c;          /* district navy */
+  --ink-2: #4a5a78;
+  --ink-3: #8592a8;
+  --rule: #dfe3ea;
+  --accent: #0057ff;       /* district blue */
+  --sun: #e8a317;
+  --important: #b54708;
+  --alert: #b42318;
+  --open: #13795b;
+  --surface: #ffffff;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  font-size: min(calc(100vw / 120), calc(100vh / 67.5));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; background: var(--paper); }
+
+body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  width: 120rem;
+  height: 67.5rem;
+  margin: auto;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink);
+  font-family: 'Public Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  cursor: none;
+  user-select: none;
+}
+
+/* ── Masthead ─────────────────────────────────────────── */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 10rem;
+  padding: 0 6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand { display: flex; align-items: center; gap: 1.75rem; }
+.brand-logo { height: 6rem; width: auto; }
+.brand-name span { display: block; font-size: 2.25rem; font-weight: 700; letter-spacing: -.01em; }
+.brand-name small { display: block; margin-top: .25rem; font-size: 1.25rem; color: var(--ink-2); }
+
+.masthead-right { display: flex; align-items: center; gap: 3.5rem; }
+
+.status { display: flex; align-items: flex-start; gap: 1rem; padding-right: 3.5rem; border-right: 1px solid var(--rule); }
+.status-dot { width: .9rem; height: .9rem; margin-top: .55rem; border-radius: 50%; background: var(--ink-3); }
+.status.is-open .status-dot { background: var(--open); box-shadow: 0 0 0 .35rem rgba(19, 121, 91, .14); }
+.status b { display: block; font-size: 1.6rem; font-weight: 600; }
+.status small { display: block; margin-top: .4rem; font-size: 1.25rem; color: var(--ink-2); }
+
+.clock { text-align: right; }
+.clock-time, .now-temp, .hour, .day-temps { font-variant-numeric: tabular-nums; }
+.clock-time { font-size: 3.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.clock-date { margin-top: .6rem; font-size: 1.3rem; color: var(--ink-2); }
+
+/* ── Weather alert band ───────────────────────────────── */
+
+.alert-band {
+  padding: 1.1rem 6rem;
+  background: var(--alert);
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* ── Stage & slides ───────────────────────────────────── */
+
+.masthead { grid-row: 1; }
+.alert-band { grid-row: 2; }
+.stage { grid-row: 3; position: relative; overflow: hidden; }
+.footer { grid-row: 4; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4.5rem 6rem 3.5rem;
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.slide.is-active { opacity: 1; transform: none; }
+.slide.is-leaving { opacity: 0; transform: translateY(-1.25rem); }
+
+/* Content settles in a beat after the slide: eyebrow, headline, then detail. */
+.slide > * { opacity: 0; transform: translateY(.9rem); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.slide.is-active > * { opacity: 1; transform: none; }
+.slide.is-active > :nth-child(2) { transition-delay: .12s; }
+.slide.is-active > :nth-child(3) { transition-delay: .24s; }
+.slide.is-active > :nth-child(n+4) { transition-delay: .36s; }
+
+.eyebrow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow .es { color: var(--ink-3); font-weight: 400; }
+.eyebrow .count { color: var(--ink-3); letter-spacing: .05em; }
+
+.note { margin-top: auto; padding-top: 1.5rem; font-size: 1.2rem; color: var(--ink-3); }
+
+/* Notice */
+.notice h1 { max-width: 88rem; font-size: 4.75rem; font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.notice.is-important .eyebrow { color: var(--important); }
+.notice.is-important h1::before {
+  content: ''; display: inline-block; width: .32em; height: .32em; margin: 0 .35em .16em 0;
+  border-radius: 50%; background: var(--important); vertical-align: middle;
+}
+.notice-body { flex: 1; min-height: 0; margin-top: 2.75rem; max-width: 92rem; overflow: hidden; font-size: 2.4rem; }
+.notice-body p { line-height: 1.42; white-space: pre-line; text-wrap: pretty; }
+.notice-body p + p {
+  margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule);
+  font-size: .88em; color: var(--ink-2);
+}
+
+/* Weather now */
+.now { display: grid; grid-template-columns: 1fr 42rem; gap: 6rem; flex: 1; min-height: 0; }
+.now-main { display: flex; flex-direction: column; justify-content: center; }
+.now-reading { display: flex; align-items: center; gap: 3rem; }
+.now-reading .icon { width: 15rem; height: 15rem; }
+.now-temp { font-size: 15rem; font-weight: 400; line-height: .9; letter-spacing: -.05em; }
+.now-temp sup { font-size: .28em; font-weight: 600; vertical-align: 2.1em; margin-left: .15em; letter-spacing: 0; color: var(--ink-2); }
+.now-text { margin-top: 2rem; font-size: 3.25rem; font-weight: 600; letter-spacing: -.01em; }
+.now-meta { display: flex; gap: 3.5rem; margin-top: 2.25rem; font-size: 1.8rem; color: var(--ink-2); }
+.now-meta b { display: block; margin-bottom: .35rem; font-size: 1.15rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+.hours { align-self: center; border-left: 1px solid var(--rule); padding-left: 4.5rem; }
+.hours h2 { margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hour { display: grid; grid-template-columns: 8.5rem 4rem 1fr auto; align-items: center; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); font-size: 2.1rem; }
+.hour:last-child { border-bottom: 0; }
+.hour .icon { width: 3.5rem; height: 3.5rem; }
+.hour-time { color: var(--ink-2); }
+.hour-temp { font-weight: 600; }
+.hour-pop { font-size: 1.6rem; color: var(--accent); }
+
+/* Forecast */
+.days { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1; min-height: 0; }
+.day { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 3.5rem 2rem 0; }
+.day + .day { border-left: 1px solid var(--rule); }
+.day-name { font-size: 2.4rem; font-weight: 700; }
+.day-es { margin-top: .3rem; font-size: 1.4rem; color: var(--ink-3); }
+.day .icon { width: 8.5rem; height: 8.5rem; margin: 2.5rem 0 2rem; }
+.day-temps { font-size: 3.6rem; font-weight: 600; letter-spacing: -.02em; }
+.day-temps span { color: var(--ink-3); font-weight: 400; }
+.range { position: relative; width: 72%; height: .55rem; margin: 1.6rem auto .4rem; border-radius: 1rem; background: var(--rule); }
+.range span { position: absolute; top: 0; bottom: 0; min-width: .55rem; border-radius: 1rem; background-image: linear-gradient(90deg, #5b8def, #9a9ad6 45%, var(--sun)); }
+.day-text { min-height: 4.6rem; margin-top: 1.25rem; font-size: 1.6rem; line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
+.day-pop { margin-top: .75rem; font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+.day-pop:empty { visibility: hidden; }
+
+/* News */
+.headlines { list-style: none; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.headline { padding: 2.1rem 0; border-bottom: 1px solid var(--rule); }
+.headline:first-child { padding-top: 0; }
+.headline:last-child { border-bottom: 0; }
+.headline h2 { font-size: 3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.headline p { margin-top: .75rem; font-size: 1.5rem; color: var(--ink-3); }
+
+/* Did you know */
+.tip-grid { display: grid; grid-template-columns: 44rem 1fr; gap: 6rem; flex: 1; min-height: 0; align-items: start; }
+.tip h1 { font-size: 4.5rem; font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.tip h1 span { display: block; margin-top: 1.25rem; font-size: .5em; font-weight: 400; line-height: 1.25; letter-spacing: 0; color: var(--ink-3); }
+.tip-body { max-height: 100%; overflow: hidden; padding-top: .9rem; border-left: 1px solid var(--rule); padding-left: 3rem; margin-left: -3rem; font-size: 2.4rem; }
+.tip-body p { line-height: 1.42; text-wrap: pretty; }
+.tip-body p + p { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: .88em; color: var(--ink-2); }
+
+/* Info */
+.info-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: center; flex: 1; min-height: 0; }
+.pay { display: flex; flex-direction: column; align-items: center; width: 30rem; padding: 3rem; border-radius: 1.5rem; background: var(--surface); box-shadow: 0 1px 0 var(--rule), 0 1.5rem 3rem -1.5rem rgba(0, 32, 92, .18); text-align: center; }
+.pay img { width: 22rem; height: 22rem; }
+.pay figcaption { margin-top: 2rem; }
+.pay b { display: block; font-size: 1.8rem; font-weight: 600; }
+.pay span { display: block; margin-top: .3rem; font-size: 1.4rem; color: var(--ink-3); }
+.pay small { display: block; margin-top: 1.25rem; font-size: 1.15rem; color: var(--ink-3); }
+
+.info h1 { font-size: 4.25rem; font-weight: 700; letter-spacing: -.02em; }
+.info h1 span { margin-left: .5em; font-size: .6em; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
+.info dl { display: grid; grid-template-columns: 22rem 1fr; margin-top: 2.5rem; }
+.info dt, .info dd { display: flex; flex-direction: column; justify-content: center; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.info dt { font-size: 1.7rem; font-weight: 600; }
+.info dt small { display: block; font-size: .8em; font-weight: 400; color: var(--ink-3); }
+.info dd { font-size: 2.3rem; }
+
+/* Alert slide */
+.slide.alert { background: var(--alert); color: #fff; }
+.alert .eyebrow, .alert .eyebrow .es { color: rgba(255, 255, 255, .8); }
+.alert h1 { font-size: 6.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.alert p { margin-top: 2.5rem; max-width: 90rem; font-size: 2.6rem; line-height: 1.4; }
+.alert .note { color: rgba(255, 255, 255, .75); }
+.on-alert .alert-band { color: transparent; }  /* the alert slide already says it */
+
+/* Icons */
+.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.icon .sun { stroke: var(--sun); }
+.icon .drop { stroke: var(--accent); }
+.icon .dot { fill: var(--accent); stroke: none; }
+
+/* ── Footer: where we are in the rotation ─────────────── */
+
+.footer { display: flex; justify-content: space-between; align-items: flex-end; margin: 0 6rem; padding: 1.6rem 0 2.25rem; border-top: 1px solid var(--rule); }
+.sections { display: flex; gap: 3rem; }
+.section { position: relative; padding-bottom: .7rem; font-size: 1.3rem; color: var(--ink-3); transition: color .4s; }
+.section.is-active { color: var(--ink); font-weight: 600; }
+.section i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; overflow: hidden; }
+.section.is-active i { background: var(--rule); }
+.section i.is-running::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); animation: progress var(--dur) linear forwards; }
+@keyframes progress { to { transform: scaleX(1); } }
+.updated { padding-bottom: .7rem; font-size: 1.3rem; color: var(--ink-3); }
+.updated.is-stale { color: var(--important); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide > * { transition: opacity .4s linear; transform: none !important; transition-delay: 0s !important; }
+}

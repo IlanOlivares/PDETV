@@ -1,0 +1,22 @@
+{
+  "name": "pdemud-lobby-display",
+  "version": "1.0.0",
+  "description": "Self-updating lobby display for Paseo del Este MUD No. 1: notices, weather and local news.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:fixtures": "node scripts/build.mjs --fixtures test/fixtures --now 2026-11-13T21:40:00Z",
+    "preview": "npx --yes serve public -l 4173",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^4.5.7",
+    "qrcode": "^1.5.4"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

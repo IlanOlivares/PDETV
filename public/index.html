@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Paseo del Este MUD — Lobby Display</title>
+  <link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="" onerror="this.remove()">
+      <div class="brand-name">
+        <span>Paseo del Este</span>
+        <small>Municipal Utility District No. 1</small>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="status" id="status" hidden>
+        <span class="status-dot"></span>
+        <div>
+          <b id="status-text"></b>
+          <small id="status-sub"></small>
+        </div>
+      </div>
+      <div class="clock" aria-live="off">
+        <div class="clock-time" id="clock-time">&nbsp;</div>
+        <div class="clock-date" id="clock-date">&nbsp;</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="alert-band" id="alert-band" hidden></div>
+
+  <main class="stage" id="stage"></main>
+
+  <footer class="footer">
+    <nav class="sections" id="sections" aria-hidden="true"></nav>
+    <span class="updated" id="updated"></span>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

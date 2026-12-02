@@ -1,0 +1,218 @@
+{
+  "site": {
+    "name": "Paseo del Este",
+    "fullName": "Paseo del Este Municipal Utility District No. 1",
+    "logoUrl": "https://cdn.prod.website-files.com/64c8518481903509f410c650/6a984ee0ce3d6496396454fb_PDEMUDno1%20Logo.png",
+    "timeZone": "America/Denver",
+    "userAgent": "pdemud-lobby-display (https://pdemud1.gov)"
+  },
+  "weather": {
+    "latitude": 31.699,
+    "longitude": -106.261,
+    "hours": 6,
+    "days": 5
+  },
+  "notices": {
+    "url": "https://pdemud1.gov/notices",
+    "selector": ".pde_notice_single",
+    "titleSelector": "h4",
+    "bodySelector": "p",
+    "maxItems": 6,
+    "maxChars": 300
+  },
+  "news": {
+    "maxItems": 8,
+    "maxAgeHours": 72,
+    "sources": [
+      {
+        "name": "KTSM 9",
+        "url": "https://www.ktsm.com/feed/",
+        "requireCategories": [
+          "El Paso News",
+          "Local News",
+          "Weather"
+        ]
+      },
+      {
+        "name": "ABC-7 KVIA",
+        "url": "https://kvia.com/feed/",
+        "requireCategories": [
+          "El Paso",
+          "Local News",
+          "Local Focus",
+          "Weather"
+        ]
+      }
+    ],
+    "blockCategories": [
+      "Crime",
+      "El Paso County Crime",
+      "Shooting",
+      "Courts",
+      "Election",
+      "Election 2026",
+      "Politics",
+      "Immigration",
+      "Commentary",
+      "Opinion",
+      "Podcast",
+      "Video"
+    ],
+    "blockWords": [
+      "shooting",
+      "shot",
+      "stabbing",
+      "stabbed",
+      "murder",
+      "homicide",
+      "killed",
+      "kills",
+      "dead",
+      "death",
+      "dies",
+      "died",
+      "fatal",
+      "body found",
+      "arrest",
+      "arrested",
+      "accused",
+      "suspect",
+      "charged",
+      "charges",
+      "convicted",
+      "sentenced",
+      "indicted",
+      "bond",
+      "affidavit",
+      "jail",
+      "prison",
+      "assault",
+      "kidnap",
+      "rape",
+      "sex",
+      "sexual",
+      "lewd",
+      "lewdness",
+      "abuse",
+      "fraud",
+      "defraud",
+      "affair",
+      "intimate",
+      "drugs",
+      "overdose",
+      "election",
+      "runoff",
+      "candidate",
+      "trump",
+      "democrat",
+      "republican",
+      "ice"
+    ]
+  },
+  "display": {
+    "seconds": {
+      "notice": 16,
+      "alert": 20,
+      "weather": 14,
+      "forecast": 14,
+      "news": 16,
+      "info": 12,
+      "tip": 16
+    },
+    "newsPerSlide": 4,
+    "pollMinutes": 5,
+    "reloadAt": "03:00",
+    "staleMinutes": 60,
+    "info": {
+      "title": "Visit us",
+      "titleEs": "Visítenos",
+      "lines": [
+        {
+          "label": "Office",
+          "labelEs": "Oficina",
+          "value": "460 Bill Burnett Dr., El Paso, TX 79928"
+        },
+        {
+          "label": "Hours",
+          "labelEs": "Horario",
+          "value": "Monday – Friday, 8:00 am – 5:00 pm"
+        },
+        {
+          "label": "Phone",
+          "labelEs": "Teléfono",
+          "value": "(915) 440-4985"
+        },
+        {
+          "label": "24/7 service line",
+          "labelEs": "Servicio 24/7",
+          "value": "(915) 440-3999"
+        },
+        {
+          "label": "Pay by phone",
+          "labelEs": "Pago por teléfono",
+          "value": "(855) 234-0365"
+        }
+      ],
+      "payUrl": "https://uvpayment-paseo.avr-cloud.com",
+      "payLabel": "Pay your bill online",
+      "payLabelEs": "Pague su factura en línea"
+    },
+    "office": {
+      "hours": {
+        "1": [
+          "08:00",
+          "17:00"
+        ],
+        "2": [
+          "08:00",
+          "17:00"
+        ],
+        "3": [
+          "08:00",
+          "17:00"
+        ],
+        "4": [
+          "08:00",
+          "17:00"
+        ],
+        "5": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "closures": []
+    },
+    "tips": [
+      {
+        "title": "Watch for fake door tags",
+        "titleEs": "Cuidado con etiquetas falsas",
+        "en": "Our door tags always have our name, address and contact information. If you receive any other door tag saying it is from the water company, it is not us.",
+        "es": "Nuestras etiquetas de puerta siempre tienen nuestro nombre, dirección e información de contacto. Si recibe otra etiqueta que dice que es de la compañía de agua, no somos nosotros."
+      },
+      {
+        "title": "Request your deposit",
+        "titleEs": "Solicite su depósito",
+        "en": "After 2 consecutive years of on-time payments with no penalties, you may request a refund of your deposit. See the District Rules & Regulations.",
+        "es": "Si tiene 2 años consecutivos de pagos hechos a tiempo y sin sanciones, puede solicitar su depósito. Vea las Reglas del Distrito."
+      },
+      {
+        "title": "Know your emergency shut-off",
+        "titleEs": "Conozca su llave de paso",
+        "en": "Most homes have an emergency water shut-off, usually in the garage, along the garage wall or by the water heater. In an emergency, shut off the water and contact a professional.",
+        "es": "La mayoría de las casas tienen una llave de paso de emergencia, por lo general en el garaje o junto al calentador de agua. En caso de emergencia, cierre el agua y contacte a un profesional."
+      },
+      {
+        "title": "Keep storm water ponds clear",
+        "titleEs": "Mantenga limpios los estanques",
+        "en": "Storm water ponds are part of the system that protects our neighborhoods. Dumping anything into them, including water or construction trash, is illegal and subject to a fine.",
+        "es": "Los estanques de agua pluvial son parte del sistema que protege a nuestras comunidades. Tirar cualquier cosa en ellos, incluso agua o basura de construcción, es ilegal y está sujeto a multa."
+      },
+      {
+        "title": "Protect your plumbing",
+        "titleEs": "Proteja su plomería",
+        "en": "The District recommends every home have a pressure reducing valve to guard against pressure surges. It is usually in the garage, behind an access panel.",
+        "es": "El Distrito recomienda que cada hogar tenga una válvula reductora de presión contra aumentos repentinos de presión. Por lo general está en el garaje, detrás de un panel de acceso."
+      }
+    ]
+  }
+}

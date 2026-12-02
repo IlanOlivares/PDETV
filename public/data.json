@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "build": "e7a4f95621bd",
+  "generatedAt": "2026-11-13T21:40:00.000Z",
+  "site": {
+    "name": "Paseo del Este",
+    "fullName": "Paseo del Este Municipal Utility District No. 1",
+    "timeZone": "America/Denver"
+  },
+  "display": {
+    "seconds": {
+      "notice": 16,
+      "alert": 20,
+      "weather": 14,
+      "forecast": 14,
+      "news": 16,
+      "info": 12,
+      "tip": 16
+    },
+    "newsPerSlide": 4,
+    "pollMinutes": 5,
+    "reloadAt": "03:00",
+    "staleMinutes": 60,
+    "info": {
+      "title": "Visit us",
+      "titleEs": "Visítenos",
+      "lines": [
+        {
+          "label": "Office",
+          "labelEs": "Oficina",
+          "value": "460 Bill Burnett Dr., El Paso, TX 79928"
+        },
+        {
+          "label": "Hours",
+          "labelEs": "Horario",
+          "value": "Monday – Friday, 8:00 am – 5:00 pm"
+        },
+        {
+          "label": "Phone",
+          "labelEs": "Teléfono",
+          "value": "(915) 440-4985"
+        },
+        {
+          "label": "24/7 service line",
+          "labelEs": "Servicio 24/7",
+          "value": "(915) 440-3999"
+        },
+        {
+          "label": "Pay by phone",
+          "labelEs": "Pago por teléfono",
+          "value": "(855) 234-0365"
+        }
+      ],
+      "payUrl": "https://uvpayment-paseo.avr-cloud.com",
+      "payLabel": "Pay your bill online",
+      "payLabelEs": "Pague su factura en línea"
+    },
+    "office": {
+      "hours": {
+        "1": [
+          "08:00",
+          "17:00"
+        ],
+        "2": [
+          "08:00",
+          "17:00"
+        ],
+        "3": [
+          "08:00",
+          "17:00"
+        ],
+        "4": [
+          "08:00",
+          "17:00"
+        ],
+        "5": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "closures": []
+    },
+    "tips": [
+      {
+        "title": "Watch for fake door tags",
+        "titleEs": "Cuidado con etiquetas falsas",
+        "en": "Our door tags always have our name, address and contact information. If you receive any other door tag saying it is from the water company, it is not us.",
+        "es": "Nuestras etiquetas de puerta siempre tienen nuestro nombre, dirección e información de contacto. Si recibe otra etiqueta que dice que es de la compañía de agua, no somos nosotros."
+      },
+      {
+        "title": "Request your deposit",
+        "titleEs": "Solicite su depósito",
+        "en": "After 2 consecutive years of on-time payments with no penalties, you may request a refund of your deposit. See the District Rules & Regulations.",
+        "es": "Si tiene 2 años consecutivos de pagos hechos a tiempo y sin sanciones, puede solicitar su depósito. Vea las Reglas del Distrito."
+      },
+      {
+        "title": "Know your emergency shut-off",
+        "titleEs": "Conozca su llave de paso",
+        "en": "Most homes have an emergency water shut-off, usually in the garage, along the garage wall or by the water heater. In an emergency, shut off the water and contact a professional.",
+        "es": "La mayoría de las casas tienen una llave de paso de emergencia, por lo general en el garaje o junto al calentador de agua. En caso de emergencia, cierre el agua y contacte a un profesional."
+      },
+      {
+        "title": "Keep storm water ponds clear",
+        "titleEs": "Mantenga limpios los estanques",
+        "en": "Storm water ponds are part of the system that protects our neighborhoods. Dumping anything into them, including water or construction trash, is illegal and subject to a fine.",
+        "es": "Los estanques de agua pluvial son parte del sistema que protege a nuestras comunidades. Tirar cualquier cosa en ellos, incluso agua o basura de construcción, es ilegal y está sujeto a multa."
+      },
+      {
+        "title": "Protect your plumbing",
+        "titleEs": "Proteja su plomería",
+        "en": "The District recommends every home have a pressure reducing valve to guard against pressure surges. It is usually in the garage, behind an access panel.",
+        "es": "El Distrito recomienda que cada hogar tenga una válvula reductora de presión contra aumentos repentinos de presión. Por lo general está en el garaje, detrás de un panel de acceso."
+      }
+    ]
+  },
+  "weather": {
+    "current": {
+      "temp": 61,
+      "text": "Rain",
+      "icon": "rain",
+      "night": false,
+      "feelsLike": null,
+      "humidity": 77,
+      "wind": "SW 6 mph",
+      "source": "El Paso, El Paso International Airport"
+    },
+    "sun": {
+      "today": {
+        "sunrise": "2026-11-13T13:31:31.814Z",
+        "sunset": "2026-11-14T00:07:20.293Z"
+      },
+      "tomorrow": {
+        "sunrise": "2026-11-14T13:32:25.015Z",
+        "sunset": "2026-11-15T00:06:46.586Z"
+      }
+    },
+    "today": {
+      "date": "2026-11-13",
+      "name": "This Afternoon",
+      "high": 73,
+      "low": 50,
+      "text": "Chance Showers And Thunderstorms",
+      "icon": "storm",
+      "night": false,
+      "pop": 50
+    },
+    "hourly": [
+      {
+        "time": "2026-11-13T14:00:00-07:00",
+        "temp": 71,
+        "icon": "storm",
+        "night": false,
+        "pop": 50
+      },
+      {
+        "time": "2026-11-13T15:00:00-07:00",
+        "temp": 69,
+        "icon": "storm",
+        "night": false,
+        "pop": 48
+      },
+      {
+        "time": "2026-11-13T16:00:00-07:00",
+        "temp": 68,
+        "icon": "storm",
+        "night": false,
+        "pop": 47
+      },
+      {
+        "time": "2026-11-13T17:00:00-07:00",
+        "temp": 64,
+        "icon": "storm",
+        "night": false,
+        "pop": 46
+      },
+      {
+        "time": "2026-11-13T18:00:00-07:00",
+        "temp": 62,
+        "icon": "storm",
+        "night": true,
+        "pop": 44
+      },
+      {
+        "time": "2026-11-13T19:00:00-07:00",
+        "temp": 61,
+        "icon": "storm",
+        "night": true,
+        "pop": 41
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-11-13",
+        "name": "This Afternoon",
+        "high": 73,
+        "low": 50,
+        "text": "Chance Showers And Thunderstorms",
+        "icon": "storm",
+        "night": false,
+        "pop": 50
+      },
+      {
+        "date": "2026-11-14",
+        "name": "Saturday",
+        "high": 66,
+        "low": 47,
+        "text": "Mostly Sunny",
+        "icon": "partly",
+        "night": false,
+        "pop": 2
+      },
+      {
+        "date": "2026-11-15",
+        "name": "Sunday",
+        "high": 65,
+        "low": 46,
+        "text": "Sunny",
+        "icon": "clear",
+        "night": false,
+        "pop": 0
+      },
+      {
+        "date": "2026-11-16",
+        "name": "Monday",
+        "high": 65,
+        "low": 48,
+        "text": "Sunny",
+        "icon": "clear",
+        "night": false,
+        "pop": 0
+      },
+      {
+        "date": "2026-11-17",
+        "name": "Tuesday",
+        "high": 69,
+        "low": 50,
+        "text": "Sunny",
+        "icon": "clear",
+        "night": false,
+        "pop": 9
+      }
+    ],
+    "alerts": []
+  },
+  "notices": [
+    {
+      "title": "Unauthorized ATV riding",
+      "important": true,
+      "en": "Unauthorized ATV riding on District property and parks is strictly prohibited. The El Paso County Sheriff’s Office has been notified and will take enforcement action. Violators will be prosecuted, and parents/guardians may be held responsible for damages.",
+      "es": "El uso de vehículos todo terreno (ATVs) en propiedad y parques del Distrito está estrictamente prohibido. La Oficina del Sheriff del Condado de El Paso hará cumplir esta regla y procesará a los infractores. Los padres o tutores pueden ser responsables por los daños causados."
+    },
+    {
+      "title": "Veterans Day: Closure Notice",
+      "important": false,
+      "en": "Office will be closed all day 11/11 in observance of Veterans Day and will continue regular office hours Thursday 11/12. Thank You.",
+      "es": "La oficina estará cerrada todo el día 11/11 en observancia del Día de los Veteranos y reanudará el horario normal el Jueves 11/12. Gracias."
+    },
+    {
+      "title": "New Location: 460 Bill Burnett Dr.",
+      "important": false,
+      "en": "We're pleased to announce that starting Monday, September 28, 2026, Paseo del Este Municipal Utility District No. 1 will resume regular hours of operation at our new building.\nNew Location:\n460 Bill Burnett Dr.\nEl Paso, Texas 79928\n\nHours of Operation:\nMonday to Friday, 8:00 a.m. to 5:00 p.m.",
+      "es": ""
+    },
+    {
+      "title": "Traffic Disruption",
+      "important": false,
+      "en": "Beginning July 30th, 2026, the northbound lanes of Mission Ridge Blvd will be closed between Knightsbridge Drive and Basing Court for the complete replacement of the existing 16\" main water line. This is the line that failed multiple times between 2021–2025.",
+      "es": "A partir del 30 de julio de 2026, los carriles en dirección norte del Blvd Mission Ridge estarán cerrados entre Knightsbridge Drive y Basing Court para el reemplazo completo de la tubería principal de agua de 16\" existente. Esta es la tubería que falló varias veces entre 2021 y 2025."
+    },
+    {
+      "title": "Water Source Transition",
+      "important": false,
+      "en": "Paseo Del Este MUD1 purchases drinking water from El Paso Water. El Paso Water has begun its seasonal transition to treating Rio Grande surface water to help meet higher summer demand and preserve local groundwater resources.",
+      "es": ""
+    }
+  ],
+  "news": [
+    {
+      "title": "FAA ground stop: What does it mean for El Paso’s airport?",
+      "source": "ABC-7 KVIA",
+      "published": "2026-11-13T21:32:32.000Z"
+    },
+    {
+      "title": "EPCC instructor Billy Townes releases 17th album",
+      "source": "KTSM 9",
+      "published": "2026-11-13T20:54:01.000Z"
+    },
+    {
+      "title": "Microsoft outage shows the risks of relying on a single technology provider for essential services",
+      "source": "KTSM 9",
+      "published": "2026-11-13T20:18:01.000Z"
+    },
+    {
+      "title": "CLEAR alerts issued for man, woman last seen in El Paso",
+      "source": "ABC-7 KVIA",
+      "published": "2026-11-13T19:31:45.000Z"
+    },
+    {
+      "title": "Holiday magic at Ascarate Park kicks off Dec. 5",
+      "source": "ABC-7 KVIA",
+      "published": "2026-11-13T18:23:35.000Z"
+    },
+    {
+      "title": "ABC-7 obtains 911 calls reporting Marathon Refinery incidents",
+      "source": "ABC-7 KVIA",
+      "published": "2026-11-13T18:09:09.000Z"
+    },
+    {
+      "title": "DEA El Paso Division collects over 1K pounds of meds",
+      "source": "KTSM 9",
+      "published": "2026-11-13T18:01:44.000Z"
+    },
+    {
+      "title": "Assistance League of El Paso Announces Annual Christmas At Our House Sale",
+      "source": "ABC-7 KVIA",
+      "published": "2026-11-13T17:58:15.000Z"
+    }
+  ],
+  "status": {
+    "weather": {
+      "ok": true,
+      "updatedAt": "2026-11-13T21:40:00.000Z"
+    },
+    "notices": {
+      "ok": true,
+      "updatedAt": "2026-11-13T21:40:00.000Z"
+    },
+    "news": {
+      "ok": true,
+      "updatedAt": "2026-11-13T21:40:00.000Z"
+    }
+  }
+}

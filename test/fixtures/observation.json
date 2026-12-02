@@ -1,0 +1,25 @@
+{
+ "properties": {
+  "timestamp": "2026-11-13T21:15:00+00:00",
+  "textDescription": "Rain",
+  "icon": "https://api.weather.gov/icons/land/day/rain?size=medium",
+  "temperature": {
+   "value": 16
+  },
+  "relativeHumidity": {
+   "value": 77.155040268598
+  },
+  "windSpeed": {
+   "value": 9.252
+  },
+  "windDirection": {
+   "value": 230
+  },
+  "heatIndex": {
+   "value": null
+  },
+  "windChill": {
+   "value": null
+  }
+ }
+}
