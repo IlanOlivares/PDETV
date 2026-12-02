@@ -106,8 +106,33 @@
       "trump",
       "democrat",
       "republican",
-      "ice"
-    ]
+      "ice",
+      "porn",
+      "pornography",
+      "pornographic",
+      "explicit",
+      "exploitation",
+      "exploited",
+      "trafficking",
+      "lawsuit",
+      "sues",
+      "sued",
+      "molest",
+      "molested",
+      "predator",
+      "weapon",
+      "gun",
+      "guns",
+      "firearm",
+      "manslaughter",
+      "dwi",
+      "dui",
+      "crash",
+      "crashes",
+      "wreck",
+      "collision"
+    ],
+    "maxPerSource": 5
   },
   "display": {
     "seconds": {

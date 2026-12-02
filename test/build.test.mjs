@@ -52,6 +52,19 @@ test('news: local only, no crime or politics, no duplicates', async () => {
   }
   assert.equal(news.filter((n) => /boxing/i.test(n.title)).length <= 1, true);
   for (let i = 1; i < news.length; i += 1) assert.ok(news[i - 1].published >= news[i].published);
+  const counts = news.reduce((m, n) => ({ ...m, [n.source]: (m[n.source] || 0) + 1 }), {});
+  Object.values(counts).forEach((n) => assert.ok(n <= config.news.maxPerSource));
+});
+
+test('news: blocks exploitation and lawsuit stories', () => {
+  const item = (title) => ({ title, link: '', published: '2026-12-02T15:00:00Z', categories: ['Local News'] });
+  const feeds = [{ source: { name: 'Test', requireCategories: ['Local News'] }, items: [
+    item('NMDOJ sues Musk, X over AI-generated child porn photos'),
+    item('Collision at Loop 375 and Montana delays traffic'),
+    item('Sunland Park welcomes in holidays with 2-night tree lighting'),
+  ] }];
+  const news = selectNews(feeds, config.news, new Date('2026-12-02T17:00:00Z'));
+  assert.deepEqual(news.map((n) => n.title), ['Sunland Park welcomes in holidays with 2-night tree lighting']);
 });
 
 test('weather: icons and shaping', async () => {

@@ -43,13 +43,23 @@ export function selectNews(feeds, cfg, now = new Date()) {
   candidates.sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
 
   // Two stations often cover the same story; keep the newest telling.
-  const picked = [];
+  const unique = [];
   for (const c of candidates) {
-    if (picked.some((p) => similarity(p.title, c.title) >= 0.5)) continue;
-    picked.push(c);
-    if (picked.length >= cfg.maxItems) break;
+    if (!unique.some((p) => similarity(p.title, c.title) >= 0.5)) unique.push(c);
   }
-  return picked;
+
+  // Keep a mix of stations: cap each source first, then fill any open slots.
+  const cap = cfg.maxPerSource ?? cfg.maxItems;
+  const perSource = {};
+  const picked = unique.filter((c) => {
+    perSource[c.source] = (perSource[c.source] || 0) + 1;
+    return perSource[c.source] <= cap;
+  }).slice(0, cfg.maxItems);
+  for (const c of unique) {
+    if (picked.length >= cfg.maxItems) break;
+    if (!picked.includes(c)) picked.push(c);
+  }
+  return picked.sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
 }
 
 export async function fetchNews(cfg, get, now) {
