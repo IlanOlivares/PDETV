@@ -248,7 +248,7 @@ function buildSlides(data) {
     for (let p = 0; p < pages; p += 1) {
       const items = data.news.slice(p * per, p * per + per);
       slides.push({
-        id: 'news', seconds: secs.news, className: 'news',
+        id: 'news', seconds: secs.news, className: 'news', fit: '.headlines',
         html: `${eyebrow('Local news', 'Noticias locales', pages > 1 ? `${p + 1} / ${pages}` : '')}
           <ul class="headlines">${items.map((n) => `<li class="headline">
             <h2>${esc(n.title)}</h2><p>${esc(n.source)} &nbsp;·&nbsp; ${ago(n.published)}</p></li>`).join('')}</ul>`,

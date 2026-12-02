@@ -141,7 +141,7 @@ body {
 
 /* Weather now */
 .now { display: grid; grid-template-columns: 1fr 42rem; gap: 6rem; flex: 1; min-height: 0; }
-.now-main { display: flex; flex-direction: column; justify-content: center; }
+.now-main { display: flex; flex-direction: column; justify-content: safe center; }
 .now-reading { display: flex; align-items: center; gap: 3rem; }
 .now-reading .icon { width: 15rem; height: 15rem; }
 .now-temp { font-size: 15rem; font-weight: 400; line-height: .9; letter-spacing: -.05em; }
@@ -175,12 +175,13 @@ body {
 .day-pop:empty { visibility: hidden; }
 
 /* News */
-.headlines { list-style: none; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
-.headline { padding: 2.1rem 0; border-bottom: 1px solid var(--rule); }
+/* Sized in em so long headlines can shrink together to fit (see fit() in app.js). */
+.headlines { list-style: none; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; font-size: 3rem; }
+.headline { padding: .7em 0; border-bottom: 1px solid var(--rule); }
 .headline:first-child { padding-top: 0; }
 .headline:last-child { border-bottom: 0; }
-.headline h2 { font-size: 3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
-.headline p { margin-top: .75rem; font-size: 1.5rem; color: var(--ink-3); }
+.headline h2 { font-size: 1em; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.headline p { margin-top: .25em; font-size: .5em; color: var(--ink-3); }
 
 /* Did you know */
 .tip-grid { display: grid; grid-template-columns: 44rem 1fr; gap: 6rem; flex: 1; min-height: 0; align-items: start; }
@@ -191,7 +192,7 @@ body {
 .tip-body p + p { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: .88em; color: var(--ink-2); }
 
 /* Careers */
-.careers-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: center; flex: 1; min-height: 0; }
+.careers-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: safe center; flex: 1; min-height: 0; }
 .careers h1 { font-size: 4.25rem; font-weight: 700; letter-spacing: -.02em; }
 .careers h1 span { margin-left: .5em; font-size: .6em; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
 .jobs { list-style: none; margin-top: 2.5rem; }
@@ -203,7 +204,7 @@ body {
 .apply span { display: block; margin-top: .4rem; font-size: .8em; color: var(--ink-3); }
 
 /* Info */
-.info-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: center; flex: 1; min-height: 0; }
+.info-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: safe center; flex: 1; min-height: 0; }
 .qr-card { display: flex; flex-direction: column; align-items: center; width: 30rem; padding: 3rem; border-radius: 1.5rem; background: var(--surface); box-shadow: 0 1px 0 var(--rule), 0 1.5rem 3rem -1.5rem rgba(0, 32, 92, .18); text-align: center; }
 .qr-card img { width: 22rem; height: 22rem; }
 .qr-card figcaption { margin-top: 2rem; }
