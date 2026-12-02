@@ -106,3 +106,31 @@ test('careers: open roles only, with key facts and the apply address', async () 
   assert.equal(tech.type, 'Full-Time');
   assert.equal(tech.department, 'Operations / Facilities');
 });
+
+test('weather: only real, unexpired alerts reach the screen', async () => {
+  const [forecast, hourly, observation] = await Promise.all(['forecast.json', 'hourly.json', 'observation.json'].map(async (f) => JSON.parse(await fixture(f))));
+  const alert = (props) => ({ properties: { event: 'Flash Flood Warning', headline: 'x', severity: 'Severe', status: 'Actual', messageType: 'Alert', ends: '2026-11-14T03:00:00Z', ...props } });
+  const alerts = { features: [
+    alert({}),
+    alert({ event: 'Test Message', status: 'Test' }),
+    alert({ event: 'Cancelled', messageType: 'Cancel' }),
+    alert({ event: 'Expired', ends: '2026-11-13T20:00:00Z' }),
+  ] };
+  const w = shapeWeather({ forecast, hourly, observation, station: 'KELP', alerts }, config.weather, config.site.timeZone, NOW);
+  assert.deepEqual(w.alerts.map((a) => a.event), ['Flash Flood Warning']);
+});
+
+test('weather: still air reads as calm', async () => {
+  const [forecast, hourly, observation] = await Promise.all(['forecast.json', 'hourly.json', 'observation.json'].map(async (f) => JSON.parse(await fixture(f))));
+  observation.properties.windSpeed.value = 0;
+  const w = shapeWeather({ forecast, hourly, observation, station: 'KELP' }, config.weather, config.site.timeZone, NOW);
+  assert.equal(w.current.wind, 'Calm');
+});
+
+test('news: an item with a bad date is skipped, not fatal', () => {
+  const xml = `<rss><channel>
+    <item><title>Good story</title><pubDate>Fri, 13 Nov 2026 20:00:00 +0000</pubDate></item>
+    <item><title>Broken date</title><pubDate>not a date</pubDate></item>
+  </channel></rss>`;
+  assert.deepEqual(parseFeed(xml).map((i) => i.title), ['Good story']);
+});

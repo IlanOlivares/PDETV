@@ -42,7 +42,7 @@ function ago(iso) {
 }
 
 function dayNames(day) {
-  const date = new Date(`${day.date}T12:00:00`);
+  const date = new Date(`${day.date}T12:00:00Z`);
   const opts = { weekday: 'long', timeZone: 'UTC' };
   if (day.date === dayKey(new Date(clockNow()))) {
     return day.high == null ? ['Tonight', 'Esta noche'] : ['Today', 'Hoy'];
@@ -127,6 +127,13 @@ const eyebrow = (en, es, count = '') =>
 
 function minutesSince(iso) { return iso ? (clockNow() - Date.parse(iso)) / 60000 : Infinity; }
 
+// Alerts still in effect, from weather data under 3 hours old. Checked on the screen too,
+// so an alert drops off when it expires even if new data is slow to arrive.
+function activeAlerts(data) {
+  if (minutesSince(data.status?.weather?.updatedAt) >= 180) return [];
+  return (data.weather?.alerts || []).filter((a) => !a.ends || Date.parse(a.ends) > clockNow());
+}
+
 function staleNote(section) {
   const s = state.data.status?.[section];
   if (!s || s.ok || !s.updatedAt) return '';
@@ -171,7 +178,7 @@ function buildSlides(data) {
   const newsAge = minutesSince(data.status?.news?.updatedAt);
 
   // Severe weather comes first and is repeated on every slide by the alert band.
-  (w?.alerts || []).filter(() => weatherAge < 180).forEach((a) => slides.push({
+  activeAlerts(data).forEach((a) => slides.push({
     id: 'alert', seconds: secs.alert, className: 'alert',
     html: `${eyebrow('Weather alert', 'Alerta del tiempo')}
       <h1>${esc(a.event)}</h1><p>${esc(a.headline || '')}</p>
@@ -358,9 +365,11 @@ function show(i) {
 function next(step = 1) {
   let i = state.index + step;
   if (i >= state.slides.length || i < 0) {
-    // End of a cycle: the moment to apply new data or new code.
-    if (state.pending?.build && state.build && state.pending.build !== state.build) return reload();
-    if (state.pending) { state.data = state.pending; state.pending = null; renderChrome(); }
+    // End of a cycle: the moment to apply new data or new code. A new design reloads the
+    // page; if that can't happen right now (offline), keep rotating with the new data.
+    if (state.pending?.build && state.build && state.pending.build !== state.build) reload();
+    if (state.pending) { state.data = state.pending; state.pending = null; }
+    renderChrome(); // re-check alerts every cycle, so an expired one leaves the band
     state.cycle += 1;
     state.slides = buildSlides(state.data);
     i = step > 0 ? 0 : state.slides.length - 1;
@@ -401,7 +410,7 @@ function tick() {
 }
 
 function renderChrome() {
-  const alerts = state.data.weather?.alerts || [];
+  const alerts = activeAlerts(state.data);
   const band = $('#alert-band');
   band.hidden = !alerts.length;
   band.textContent = alerts.map((a) => `${a.event}${a.ends ? ` until ${timeOf(new Date(a.ends))}` : ''}`).join('   ·   ');

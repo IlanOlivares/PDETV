@@ -46,7 +46,9 @@ export function shapeWeather({ forecast, hourly, station, observation, alerts },
         ...iconFor(obs.icon || thisHour.icon),
         feelsLike: cToF(obs.heatIndex?.value ?? obs.windChill?.value),
         humidity: obs.relativeHumidity?.value == null ? null : Math.round(obs.relativeHumidity.value),
-        wind: obs.windSpeed?.value == null ? null : `${compass(obs.windDirection?.value)} ${kmhToMph(obs.windSpeed.value)} mph`.trim(),
+        wind: obs.windSpeed?.value == null ? null
+          : kmhToMph(obs.windSpeed.value) === 0 ? 'Calm'
+          : `${compass(obs.windDirection?.value)} ${kmhToMph(obs.windSpeed.value)} mph`.trim(),
         source: station,
       }
     : {
@@ -104,7 +106,10 @@ export function shapeWeather({ forecast, hourly, station, observation, alerts },
       pop: h.probabilityOfPrecipitation?.value ?? 0,
     })),
     daily: days.slice(0, cfg.days),
-    alerts: (alerts?.features ?? []).map((a) => ({
+    // Only real, current alerts: NWS also publishes tests, exercises and cancellations.
+    alerts: (alerts?.features ?? []).filter((a) => a.properties.status === 'Actual'
+      && a.properties.messageType !== 'Cancel'
+      && Date.parse(a.properties.ends || a.properties.expires || 0) > now.getTime()).map((a) => ({
       event: a.properties.event,
       headline: a.properties.headline,
       severity: a.properties.severity,

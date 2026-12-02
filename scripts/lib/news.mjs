@@ -10,12 +10,15 @@ const text = (v) => clean(typeof v === 'object' && v !== null ? v['#text'] ?? ''
 
 export function parseFeed(xml) {
   const doc = parser.parse(xml);
-  return list(doc?.rss?.channel?.item).map((item) => ({
-    title: text(item.title),
-    link: text(item.link),
-    published: new Date(text(item.pubDate)).toISOString(),
-    categories: list(item.category).map(text),
-  })).filter((i) => i.title && !Number.isNaN(Date.parse(i.published)));
+  return list(doc?.rss?.channel?.item).map((item) => {
+    const time = Date.parse(text(item.pubDate));
+    return {
+      title: text(item.title),
+      link: text(item.link),
+      published: Number.isNaN(time) ? null : new Date(time).toISOString(),
+      categories: list(item.category).map(text),
+    };
+  }).filter((i) => i.title && i.published); // skip, rather than fail on, an item with a bad date
 }
 
 function blocked(item, cfg) {
