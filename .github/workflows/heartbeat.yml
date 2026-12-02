@@ -1,0 +1,50 @@
+name: Keep updates running
+
+# GitHub's built-in schedule is best-effort: it can start late, skip runs, or take hours
+# to begin on a new repository. This heartbeat makes sure the display still updates about
+# every 15 minutes. Each run waits 14 minutes, starts an update unless one ran recently
+# (for example from the schedule or a manual run), then starts the next heartbeat.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/heartbeat.yml']
+  schedule:
+    - cron: '41 */3 * * *'   # restarts the chain if it ever stops
+
+permissions:
+  actions: write
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false   # extra heartbeats queue and fold into one chain
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait
+        run: sleep 840
+
+      - name: Start an update unless one ran in the last 10 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --workflow update.yml --limit 1 --json createdAt -q '.[0].createdAt')
+          age=$(( $(date +%s) - $(date -d "${last:-1970-01-01T00:00:00Z}" +%s) ))
+          if [ "$age" -gt 600 ]; then
+            echo "Last update was $((age / 60)) minutes ago; starting one."
+            gh workflow run update.yml --ref main
+          else
+            echo "An update ran $((age / 60)) minutes ago; skipping."
+          fi
+
+      - name: Start the next heartbeat
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run heartbeat.yml --ref main

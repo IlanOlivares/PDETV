@@ -35,7 +35,9 @@ GitHub Action, every 15 minutes (:07, :22, :37, :52)
 | Nightly, 3:00 am | Full reload as a safety net (skipped if the page can't be reached) |
 | Display would sleep | Asks the browser to keep the screen awake |
 
-GitHub turns off scheduled workflows after 60 days without repository activity. The workflow re-enables its own schedule on every run so it doesn't quietly stop.
+GitHub's built-in schedule is best-effort: it can start late, skip runs, or take hours to begin on a new repository. A second workflow, **Keep updates running**, is the backup. Each run waits 14 minutes, starts an update unless one ran in the last 10, then starts the next run. Its own schedule restarts the chain every 3 hours if it ever stops, and starting it by hand from the Actions tab works too.
+
+GitHub also turns off scheduled workflows after 60 days without repository activity. The update workflow re-enables its own schedule on every scheduled run so it doesn't quietly stop.
 
 ## Setup
 
