@@ -20,6 +20,15 @@
     "maxItems": 6,
     "maxChars": 300
   },
+  "careers": {
+    "url": "https://pdemud1.gov/careers",
+    "selector": ".pde_job_template",
+    "hiddenClass": "hidden",
+    "titleSelector": "h4",
+    "introSelector": ".about-us-banner p",
+    "applyEmail": "hr@pdemud1.gov",
+    "maxItems": 4
+  },
   "news": {
     "maxItems": 8,
     "maxAgeHours": 72,
@@ -142,7 +151,8 @@
       "forecast": 14,
       "news": 16,
       "info": 12,
-      "tip": 16
+      "tip": 16,
+      "careers": 16
     },
     "newsPerSlide": 4,
     "pollMinutes": 5,

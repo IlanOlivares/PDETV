@@ -7,6 +7,7 @@ A self-updating screen for the district lobby TV. It cycles through district not
 ```
 GitHub Action, every 15 minutes
   ├─ Notices  ← pdemud1.gov/notices (the existing Webflow page)
+  ├─ Careers  ← pdemud1.gov/careers
   ├─ Weather  ← National Weather Service (api.weather.gov)
   └─ News     ← KTSM 9 and ABC-7 KVIA RSS feeds, filtered
         ↓
@@ -15,6 +16,7 @@ GitHub Action, every 15 minutes
 
 - **Notices** come straight from the Notices page on pdemud1.gov. Staff keep posting there as usual, and the TV picks up changes within 15 minutes. Notices with ⚠️ or words like *Emergency* in the title are marked important and shown first.
 - **Weather** is from the National Weather Service: free, no API key, nothing to renew. Active NWS alerts for the district's location take over the screen and stay pinned in a red band until they expire.
+- **Careers** lists the open positions on pdemud1.gov/careers with their key facts (job type, pay, department), the email address for applying, and a QR code to the full listings. Postings hidden in Webflow are skipped, and the slide disappears when nothing is open.
 - **Did you know?** shows one district tip per rotation (door-tag scams, deposit refunds, the emergency shut-off and more), in the district's own English and Spanish.
 - **Office slide** has the address, hours and phone lines, plus a QR code that opens bill pay.
 - **The header** shows whether the office is open right now and when it next opens. **The footer** shows where the screen is in the rotation.

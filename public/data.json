@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "build": "e7a4f95621bd",
+  "build": "0ab4655025e0",
   "generatedAt": "2026-11-13T21:40:00.000Z",
   "site": {
     "name": "Paseo del Este",
@@ -15,7 +15,8 @@
       "forecast": 14,
       "news": 16,
       "info": 12,
-      "tip": 16
+      "tip": 16,
+      "careers": 16
     },
     "newsPerSlide": 4,
     "pollMinutes": 5,
@@ -316,6 +317,24 @@
       "published": "2026-11-13T17:58:15.000Z"
     }
   ],
+  "careers": {
+    "jobs": [
+      {
+        "title": "Customer Service Representative"
+      },
+      {
+        "title": "Equipment & Facilities Maintenance Technician",
+        "department": "Operations / Facilities",
+        "pay": "$23.00/hour",
+        "type": "Full-Time"
+      },
+      {
+        "title": "Utility Technician"
+      }
+    ],
+    "email": "hr@pdemud1.gov",
+    "url": "https://pdemud1.gov/careers"
+  },
   "status": {
     "weather": {
       "ok": true,
@@ -326,6 +345,10 @@
       "updatedAt": "2026-11-13T21:40:00.000Z"
     },
     "news": {
+      "ok": true,
+      "updatedAt": "2026-11-13T21:40:00.000Z"
+    },
+    "careers": {
       "ok": true,
       "updatedAt": "2026-11-13T21:40:00.000Z"
     }

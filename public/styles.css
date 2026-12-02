@@ -61,6 +61,7 @@ body {
 
 .masthead-right { display: flex; align-items: center; gap: 3.5rem; }
 
+.status[hidden] { display: none; }
 .status { display: flex; align-items: flex-start; gap: 1rem; padding-right: 3.5rem; border-right: 1px solid var(--rule); }
 .status-dot { width: .9rem; height: .9rem; margin-top: .55rem; border-radius: 50%; background: var(--ink-3); }
 .status.is-open .status-dot { background: var(--open); box-shadow: 0 0 0 .35rem rgba(19, 121, 91, .14); }
@@ -131,7 +132,7 @@ body {
   content: ''; display: inline-block; width: .32em; height: .32em; margin: 0 .35em .16em 0;
   border-radius: 50%; background: var(--important); vertical-align: middle;
 }
-.notice-body { flex: 1; min-height: 0; margin-top: 2.75rem; max-width: 92rem; overflow: hidden; font-size: 2.4rem; }
+.notice-body { flex: 1; min-height: 0; margin-top: 2.75rem; max-width: 80rem; overflow: hidden; font-size: 2.4rem; }
 .notice-body p { line-height: 1.42; white-space: pre-line; text-wrap: pretty; }
 .notice-body p + p {
   margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule);
@@ -189,14 +190,26 @@ body {
 .tip-body p { line-height: 1.42; text-wrap: pretty; }
 .tip-body p + p { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: .88em; color: var(--ink-2); }
 
+/* Careers */
+.careers-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: center; flex: 1; min-height: 0; }
+.careers h1 { font-size: 4.25rem; font-weight: 700; letter-spacing: -.02em; }
+.careers h1 span { margin-left: .5em; font-size: .6em; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
+.jobs { list-style: none; margin-top: 2.5rem; }
+.jobs li { padding: 1.6rem 0; border-top: 1px solid var(--rule); }
+.jobs h2 { font-size: 2.8rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.jobs p { margin-top: .5rem; font-size: 1.6rem; color: var(--ink-2); }
+.apply { padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: 1.9rem; }
+.apply b { font-weight: 600; color: var(--accent); }
+.apply span { display: block; margin-top: .4rem; font-size: .8em; color: var(--ink-3); }
+
 /* Info */
 .info-grid { display: grid; grid-template-columns: 1fr auto; gap: 6rem; align-items: center; flex: 1; min-height: 0; }
-.pay { display: flex; flex-direction: column; align-items: center; width: 30rem; padding: 3rem; border-radius: 1.5rem; background: var(--surface); box-shadow: 0 1px 0 var(--rule), 0 1.5rem 3rem -1.5rem rgba(0, 32, 92, .18); text-align: center; }
-.pay img { width: 22rem; height: 22rem; }
-.pay figcaption { margin-top: 2rem; }
-.pay b { display: block; font-size: 1.8rem; font-weight: 600; }
-.pay span { display: block; margin-top: .3rem; font-size: 1.4rem; color: var(--ink-3); }
-.pay small { display: block; margin-top: 1.25rem; font-size: 1.15rem; color: var(--ink-3); }
+.qr-card { display: flex; flex-direction: column; align-items: center; width: 30rem; padding: 3rem; border-radius: 1.5rem; background: var(--surface); box-shadow: 0 1px 0 var(--rule), 0 1.5rem 3rem -1.5rem rgba(0, 32, 92, .18); text-align: center; }
+.qr-card img { width: 22rem; height: 22rem; }
+.qr-card figcaption { margin-top: 2rem; }
+.qr-card b { display: block; font-size: 1.8rem; font-weight: 600; }
+.qr-card span { display: block; margin-top: .3rem; font-size: 1.4rem; color: var(--ink-3); }
+.qr-card small { display: block; margin-top: 1.25rem; font-size: 1.15rem; color: var(--ink-3); }
 
 .info h1 { font-size: 4.25rem; font-weight: 700; letter-spacing: -.02em; }
 .info h1 span { margin-left: .5em; font-size: .6em; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
@@ -213,6 +226,12 @@ body {
 .alert p { margin-top: 2.5rem; max-width: 90rem; font-size: 2.6rem; line-height: 1.4; }
 .alert .note { color: rgba(255, 255, 255, .75); }
 .on-alert .alert-band { color: transparent; }  /* the alert slide already says it */
+
+/* Startup, shown until the first data arrives */
+.splash { align-items: center; justify-content: center; text-align: center; }
+.splash p { font-size: 2rem; font-weight: 600; color: var(--ink-2); animation: breathe 2.4s ease-in-out infinite; }
+.splash span { display: block; margin-top: .5rem; font-size: .75em; font-weight: 400; color: var(--ink-3); }
+@keyframes breathe { 50% { opacity: .45; } }
 
 /* Icons */
 .icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }

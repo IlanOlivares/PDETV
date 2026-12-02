@@ -7,5 +7,6 @@
  "https://api.weather.gov/alerts/active?point=31.699,-106.261": "alerts.json",
  "https://www.ktsm.com/feed/": "ktsm.xml",
  "https://kvia.com/feed/": "kvia.xml",
- "https://pdemud1.gov/notices": "notices.html"
+ "https://pdemud1.gov/notices": "notices.html",
+ "https://pdemud1.gov/careers": "careers.html"
 }

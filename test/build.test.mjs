@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { summarize, sentences, isSpanish, stripEmoji } from '../scripts/lib/text.mjs';
 import { parseNotices } from '../scripts/lib/notices.mjs';
+import { parseCareers } from '../scripts/lib/careers.mjs';
 import { parseFeed, selectNews } from '../scripts/lib/news.mjs';
 import { iconFor, shapeWeather } from '../scripts/lib/weather.mjs';
 
@@ -94,4 +95,14 @@ test('sun times land on the requested local day', async () => {
   const local = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Denver', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   assert.match(local(sunrise), /^11\/13, 6:3\d AM$/);
   assert.match(local(sunset), /^11\/13, 5:0\d PM$/);
+});
+
+test('careers: open roles only, with key facts and the apply address', async () => {
+  const c = parseCareers(await fixture('careers.html'), config.careers);
+  assert.deepEqual(c.jobs.map((j) => j.title), ['Customer Service Representative', 'Equipment & Facilities Maintenance Technician', 'Utility Technician']);
+  assert.equal(c.email, 'hr@pdemud1.gov');
+  const tech = c.jobs[1];
+  assert.equal(tech.pay, '$23.00/hour');
+  assert.equal(tech.type, 'Full-Time');
+  assert.equal(tech.department, 'Operations / Facilities');
 });

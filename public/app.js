@@ -156,7 +156,7 @@ function rangeBar(day, days) {
   return `<div class="range"><span style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background-size:${size.toFixed(1)}% 100%;background-position:${pos.toFixed(1)}% 0"></span></div>`;
 }
 
-const SECTIONS = { alert: 'Alert', notices: 'Notices', weather: 'Weather', forecast: 'Forecast', news: 'News', tip: 'Did you know?', info: 'Office' };
+const SECTIONS = { alert: 'Alert', notices: 'Notices', weather: 'Weather', forecast: 'Forecast', news: 'News', careers: 'Careers', tip: 'Did you know?', info: 'Office' };
 
 function renderSections(active, seconds, running) {
   const ids = state.sectionIds || [];
@@ -249,6 +249,31 @@ function buildSlides(data) {
     }
   }
 
+  // Open positions from pdemud1.gov/careers: titles and key facts only; the QR code has the details.
+  const jobs = data.careers?.jobs || [];
+  if (jobs.length && minutesSince(data.status?.careers?.updatedAt) < 2880) {
+    const c = data.careers;
+    slides.push({
+      id: 'careers', seconds: secs.careers, className: 'careers',
+      html: `${eyebrow('Now hiring', 'Estamos contratando', `${jobs.length} open position${jobs.length > 1 ? 's' : ''}`)}
+        <div class="careers-grid">
+          <div>
+            <h1>Join our team <span lang="es">Únase a nuestro equipo</span></h1>
+            <ul class="jobs">${jobs.map((j) => `<li>
+              <h2>${esc(j.title)}</h2>
+              ${[j.type, j.pay, j.department].filter(Boolean).length ? `<p>${[j.type, j.pay, j.department].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')}</p>` : ''}
+            </li>`).join('')}</ul>
+            ${c.email ? `<p class="apply">To apply, email your résumé to <b>${esc(c.email)}</b><span lang="es">Para solicitar, envíe su currículum a ${esc(c.email)}</span></p>` : ''}
+          </div>
+          <figure class="qr-card">
+            <img src="careers-qr.svg" alt="" onerror="this.closest('figure').remove()">
+            <figcaption><b>Full job details</b><span lang="es">Detalles de cada puesto</span>
+            <small>Scan with your phone camera<br>Escanee con la cámara</small></figcaption>
+          </figure>
+        </div>`,
+    });
+  }
+
   // One tip per rotation, so the cycle stays short and the tips take turns.
   const tips = data.display.tips || [];
   if (tips.length) {
@@ -274,7 +299,7 @@ function buildSlides(data) {
             <h1>${esc(info.title)} <span lang="es">${esc(info.titleEs)}</span></h1>
             <dl>${info.lines.map((l) => `<dt>${esc(l.label)}<small lang="es">${esc(l.labelEs)}</small></dt><dd>${esc(l.value)}</dd>`).join('')}</dl>
           </div>
-          ${info.payUrl ? `<figure class="pay">
+          ${info.payUrl ? `<figure class="qr-card">
             <img src="pay-qr.svg" alt="" onerror="this.closest('figure').remove()">
             <figcaption><b>${esc(info.payLabel)}</b><span lang="es">${esc(info.payLabelEs)}</span>
             <small>Scan with your phone camera<br>Escanee con la cámara</small></figcaption>
@@ -422,6 +447,8 @@ async function start() {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
+  tick();
+  const clock = setInterval(tick, 1000);
   for (let attempt = 0; !state.data; attempt += 1) {
     try { state.data = await load(); } catch { await new Promise((r) => setTimeout(r, Math.min(30, 2 ** attempt) * 1000)); }
   }
@@ -432,7 +459,7 @@ async function start() {
   if (state.pinned) state.paused = true;
   show(0);
 
-  setInterval(tick, 1000);
+  void clock;
   setInterval(poll, state.data.display.pollMinutes * 60_000);
   keepAwake();
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && keepAwake());

@@ -13,7 +13,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL);
-    await Promise.all(['logo.png', 'pay-qr.svg'].map((f) => cache.add(f).catch(() => {})));
+    await Promise.all(['logo.png', 'pay-qr.svg', 'careers-qr.svg'].map((f) => cache.add(f).catch(() => {})));
     await self.skipWaiting();
   })());
 });

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fetchWeather } from './lib/weather.mjs';
 import { fetchNotices } from './lib/notices.mjs';
 import { fetchNews } from './lib/news.mjs';
+import { fetchCareers } from './lib/careers.mjs';
 import QRCode from 'qrcode';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -91,14 +92,13 @@ async function saveLogo() {
   }
 }
 
-async function savePayQr() {
-  const url = config.display.info?.payUrl;
+async function saveQr(url, file) {
   if (!url) return;
   const svg = await QRCode.toString(url, {
     type: 'svg', margin: 0, errorCorrectionLevel: 'M',
     color: { dark: '#00205cff', light: '#00000000' },
   });
-  await writeFile(path.join(OUT, 'pay-qr.svg'), svg);
+  await writeFile(path.join(OUT, file), svg);
 }
 
 // ── Build ───────────────────────────────────────────────────────────────────
@@ -106,12 +106,14 @@ async function savePayQr() {
 const previous = await previousData();
 const tz = config.site.timeZone;
 
-const [weather, notices, news] = await Promise.all([
+const [weather, notices, news, careers] = await Promise.all([
   section('weather', () => fetchWeather(config.weather, tz, get, now), previous),
   section('notices', () => fetchNotices(config.notices, get), previous),
   section('news', () => fetchNews(config.news, get, now), previous),
+  section('careers', () => fetchCareers(config.careers, get), previous),
   saveLogo(),
-  savePayQr(),
+  saveQr(config.display.info?.payUrl, 'pay-qr.svg'),
+  saveQr(config.careers?.url, 'careers-qr.svg'),
 ]);
 
 // A fingerprint of the display code. Screens compare it on every check and
@@ -130,7 +132,8 @@ const data = {
   weather: weather.data,
   notices: notices.data ?? [],
   news: news.data ?? [],
-  status: { weather: weather.status, notices: notices.status, news: news.status },
+  careers: careers.data ?? null,
+  status: { weather: weather.status, notices: notices.status, news: news.status, careers: careers.status },
 };
 
 await mkdir(OUT, { recursive: true });
@@ -140,6 +143,7 @@ const summary = [
   `weather ${weather.status.ok ? '✓' : '✗'}`,
   `notices ${notices.status.ok ? '✓' : '✗'} (${data.notices.length})`,
   `news ${news.status.ok ? '✓' : '✗'} (${data.news.length})`,
+  `careers ${careers.status.ok ? '✓' : '✗'} (${data.careers?.jobs.length ?? 0})`,
 ].join('  ');
 console.log(`data.json written · ${summary}`);
 
