@@ -5,7 +5,7 @@ A self-updating screen for the district lobby TV. It cycles through district not
 ## How it works
 
 ```
-GitHub Action, every 15 minutes
+GitHub Action, every 15 minutes (:07, :22, :37, :52)
   ├─ Notices  ← pdemud1.gov/notices (the existing Webflow page)
   ├─ Careers  ← pdemud1.gov/careers
   ├─ Weather  ← National Weather Service (api.weather.gov)

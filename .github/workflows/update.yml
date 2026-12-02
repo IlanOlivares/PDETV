@@ -2,7 +2,9 @@ name: Update lobby display
 
 on:
   schedule:
-    - cron: '*/15 * * * *'   # every 15 minutes: :00, :15, :30, :45
+    # Every 15 minutes, off the quarter-hour. GitHub delays and sometimes drops
+    # scheduled runs at :00/:15/:30/:45, when most of the world's schedules fire.
+    - cron: '7,22,37,52 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
