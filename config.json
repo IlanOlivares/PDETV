@@ -215,7 +215,16 @@
           "17:00"
         ]
       },
-      "closures": []
+      "closures": [
+        {
+          "date": "2026-12-24",
+          "label": "Christmas"
+        },
+        {
+          "date": "2026-12-25",
+          "label": "Christmas"
+        }
+      ]
     },
     "tips": [
       {
