@@ -70,7 +70,7 @@ Everything editable lives in **`config.json`**:
 - `display.seconds`: how long each kind of slide stays up
 - `display.info`: the office details slide, and `payUrl` for its pay-online QR code
 - `display.office.hours`: opening hours by weekday (0 = Sunday), which drive the open/closed status in the header
-- `display.office.closures`: closed days, e.g. `{ "date": "2026-11-26", "label": "Thanksgiving" }`. The header then says *Office closed · Thanksgiving* and gives the next opening.
+- `display.office.closures`: closed days, e.g. `{ "date": "2026-11-26", "label": "Thanksgiving" }`. The header then says *Office closed · Thanksgiving* and gives the next opening. Add `"closes": "12:00"` for an early close: the office shows open until then, closed after.
 - `display.tips`: the *Did you know?* tips, one shown per rotation, taken from pdemud1.gov/didyouknow
 - `weather.latitude` / `longitude`: the forecast point
 

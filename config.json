@@ -217,6 +217,11 @@
       },
       "closures": [
         {
+          "date": "2026-12-09",
+          "closes": "12:00",
+          "label": "Professional development"
+        },
+        {
           "date": "2026-12-24",
           "label": "Christmas"
         },

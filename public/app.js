@@ -66,12 +66,16 @@ function officeStatus(now) {
   const parts = Object.fromEntries(fmt({ year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }, 'en-CA').formatToParts(now).map((p) => [p.type, p.value]));
   const minutes = Number(parts.hour) * 60 + Number(parts.minute);
   const base = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
-  const closures = Object.fromEntries((office.closures || []).map((c) => [c.date, c.label]));
+  const closures = Object.fromEntries((office.closures || []).map((c) => [c.date, c]));
 
   const day = (k) => {
     const d = new Date(base + k * 86_400_000);
     const key = d.toISOString().slice(0, 10);
-    return { key, weekday: d.getUTCDay(), hours: closures[key] ? null : office.hours[d.getUTCDay()] };
+    const regular = office.hours[d.getUTCDay()];
+    const closure = closures[key];
+    // A closure with "closes" is an early close: open as usual, shut at that time.
+    const hours = !closure ? regular : closure.closes && regular ? [regular[0], closure.closes] : null;
+    return { key, weekday: d.getUTCDay(), hours };
   };
 
   const today = day(0);
@@ -83,7 +87,7 @@ function officeStatus(now) {
     if (!d.hours || (k === 0 && minutes >= hm(d.hours[0]))) continue;
     const time = hmLabel(d.hours[0]);
     const when = k === 0 ? ['today', 'hoy'] : k === 1 ? ['tomorrow', 'mañana'] : [WEEKDAYS[d.weekday], `el ${WEEKDAYS_ES[d.weekday]}`];
-    const reason = closures[today.key] ? ` · ${closures[today.key]}` : '';
+    const reason = closures[today.key]?.label ? ` · ${closures[today.key].label}` : '';
     return { open: false, en: `Office closed${reason}`, es: 'Oficina cerrada', sub: `Opens ${when[0]} ${time} · Abre ${when[1]} a las ${time}` };
   }
   return { open: false, en: 'Office closed', es: 'Oficina cerrada', sub: '' };
